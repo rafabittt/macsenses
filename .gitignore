@@ -1,0 +1,9 @@
+.build/
+MacSenses.app/
+.swiftpm/
+*.xcodeproj
+dist/
+.DS_Store
+# Internal notes (not published)
+MACSENSES-BRIEF.md
+CLAUDE.md

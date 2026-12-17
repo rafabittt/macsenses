@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#eeeeec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131314" media="(prefers-color-scheme: dark)">
+<title>MacSenses: tap your MacBook to run shortcuts</title>
+<meta name="description" content="Free, open-source menu bar app for Apple Silicon MacBooks: tap the body or the screen, or slide along the trackpad edges, to run shortcuts. macOS 14 or later.">
+<link rel="canonical" href="https://rafabittt.github.io/macsenses/">
+<link rel="alternate" hreflang="en" href="https://rafabittt.github.io/macsenses/">
+<link rel="alternate" hreflang="pt-BR" href="https://rafabittt.github.io/macsenses/pt/">
+<link rel="alternate" hreflang="x-default" href="https://rafabittt.github.io/macsenses/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MacSenses">
+<meta property="og:title" content="MacSenses: tap your MacBook to run shortcuts">
+<meta property="og:description" content="Free, open-source menu bar app for Apple Silicon MacBooks: tap the body or the screen, or slide along the trackpad edges, to run shortcuts. macOS 14 or later.">
+<meta property="og:url" content="https://rafabittt.github.io/macsenses/">
+<meta property="og:image" content="https://rafabittt.github.io/macsenses/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MacSenses window: taps to the left and right of the trackpad, each mapped to a shortcut, with a live vibration trace">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MacSenses: tap your MacBook to run shortcuts">
+<meta name="twitter:description" content="Free, open-source menu bar app for Apple Silicon MacBooks: tap the body or the screen, or slide along the trackpad edges, to run shortcuts. macOS 14 or later.">
+<meta name="twitter:image" content="https://rafabittt.github.io/macsenses/assets/og.jpg">
+<meta name="twitter:image:alt" content="MacSenses window: taps to the left and right of the trackpad, each mapped to a shortcut, with a live vibration trace">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="stylesheet" href="assets/site.css?v=e7466c3981">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "MacSenses", "softwareVersion": "0.1.0", "operatingSystem": "macOS 14 or later", "applicationCategory": "UtilitiesApplication", "processorRequirements": "Apple Silicon", "isAccessibleForFree": true, "license": "https://opensource.org/licenses/MIT", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free, open-source menu bar app for Apple Silicon MacBooks: tap the body or the screen, or slide along the trackpad edges, to run shortcuts. macOS 14 or later.", "url": "https://rafabittt.github.io/macsenses/", "downloadUrl": "https://github.com/rafabittt/macsenses/releases/latest/download/MacSenses.dmg", "inLanguage": "en", "image": "https://rafabittt.github.io/macsenses/assets/icon-512.png", "screenshot": "https://rafabittt.github.io/macsenses/assets/shot-light.webp", "codeRepository": "https://github.com/rafabittt/macsenses", "author": {"@type": "Person", "name": "Rafael Bittencourt", "alternateName": "rafabittt", "url": "https://github.com/rafabittt"}}, {"@type": "FAQPage", "inLanguage": "en", "mainEntity": [{"@type": "Question", "name": "Which Macs does it work on?", "acceptedAnswer": {"@type": "Answer", "text": "MacBooks with Apple Silicon (M1 or newer) on macOS 14 Sonoma or later. Intel Macs and desktop Macs don't have the motion sensor, so taps won't work there."}}, {"@type": "Question", "name": "Is it really free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. No trial, no subscription, no account. The code is on GitHub under the MIT License."}}, {"@type": "Question", "name": "Does it send anything anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. Everything is read and stays on your Mac, with no analytics. The only connection is the update check, which reads the list of versions from GitHub."}}, {"@type": "Question", "name": "Why isn't it on the Mac App Store?", "acceptedAnswer": {"@type": "Answer", "text": "macOS has no public API for the motion sensor, the lid angle or raw trackpad fingers, so MacSenses reads them through internal macOS frameworks. That isn't allowed on the App Store, and a macOS update could change them. If a sensor stops answering, the app keeps working and shows that it has no reading."}}, {"@type": "Question", "name": "How accurate are the taps?", "acceptedAnswer": {"@type": "Answer", "text": "Taps on a desk were tested on one MacBook. Taps on the lap, taps on the screen and edge slides haven't been measured with real fingers yet. After calibration the app shows its own estimate for your taps."}}, {"@type": "Question", "name": "How do updates work?", "acceptedAnswer": {"@type": "Answer", "text": "MacSenses checks for updates by itself and you can also choose Procurar atualizações… in its menu. Updates are the same signed and notarized releases published on GitHub."}}, {"@type": "Question", "name": "How do I remove it?", "acceptedAnswer": {"@type": "Answer", "text": "Quit MacSenses from its menu bar icon, then move it from Applications to the Trash."}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="./"><img src="assets/icon-180.png" alt="" width="28" height="28"> MacSenses</a>
+  <nav><a href="pt/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="https://github.com/rafabittt/macsenses">GitHub</a></nav>
+</header>
+<main id="main">
+  <section class="hero">
+    <img class="icon" src="assets/icon-512.png" alt="" width="112" height="112">
+    <p class="eyebrow">Free and open source · Apple Silicon MacBooks · macOS 14 or later</p>
+    <h1>Your MacBook can <em>feel</em> your taps.</h1>
+    <p class="lead">MacSenses reads the motion sensor, lid angle and trackpad already inside your MacBook. A light tap on the body, a touch on the screen or a slide along a trackpad edge runs the shortcut you chose.</p>
+    <p class="ctas"><a class="btn primary" href="https://github.com/rafabittt/macsenses/releases/latest/download/MacSenses.dmg" data-dl>Download for Mac</a> <a class="btn" href="https://github.com/rafabittt/macsenses">View on GitHub</a></p>
+    <p class="meta">Version <span data-version>0.1.0</span> <span data-size hidden></span> · Apple Silicon only · Signed and notarized</p>
+    <p class="meta">The app&#x27;s interface is in Brazilian Portuguese for now.</p>
+    <figure class="shot"><picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/shot-dark.webp" width="1140" height="1158">
+      <img src="assets/shot-light.webp" alt="MacSenses window: taps to the left and right of the trackpad, each mapped to a shortcut, with a live vibration trace" width="1140" height="1158" fetchpriority="high">
+    </picture></figure>
+  </section>
+
+  <section id="what">
+    <h2>What it does</h2>
+    <ul class="grid features">
+      <li><h3>Taps on the body</h3><p>Tap lightly to the left or right of the trackpad: tap, tap tap or tap tap tap. That&#x27;s six shortcuts without touching the keyboard.</p></li>
+      <li><h3>Taps on the screen</h3><p>Split the screen into 4, 6 or 9 zones and give each one an action. MacSenses warns you if the lid angle changed since calibration.</p></li>
+      <li><h3>Trackpad edges</h3><p>Slide one finger along an edge for brightness, volume, keyboard light, music tracks, Spaces, zoom or tabs. Normal clicks near the edge keep working.</p></li>
+      <li><h3>Your shortcuts</h3><p>Each gesture can press a keyboard shortcut, a media key or open an app.</p></li>
+      <li><h3>Learns your taps</h3><p>A short calibration teaches it how your taps feel, on a desk and on your lap. Taps that are too light or unclear are ignored.</p></li>
+      <li><h3>See the sensors</h3><p>The Sensors tab shows where each sensor sits and its live reading.</p></li>
+    </ul>
+    <div class="gallery">
+      <figure><img src="assets/shot-edges.webp" alt="Trackpad edges tab: brightness on the left edge, volume on the right, music tracks on the bottom" width="1140" height="1158" loading="lazy" decoding="async"></figure>
+      <figure><img src="assets/shot-sensors.webp" alt="Sensors tab: a MacBook seen from above with the motion sensor, lid hinge and trackpad marked, plus live readings" width="1140" height="1158" loading="lazy" decoding="async"></figure>
+    </div>
+  </section>
+
+  <section id="permissions">
+    <h2>Permissions, and why</h2>
+    <div class="perms">
+      <div class="perm"><h3>Accessibility (required)</h3><p>To send the shortcut you picked and to hold the cursor still while you slide along a trackpad edge.</p></div>
+      <div class="perm"><h3>Input Monitoring (optional)</h3><p>Only to know when you type or click, so those aren&#x27;t read as taps. MacSenses never records which key you pressed.</p></div>
+    </div>
+    <p class="note">The motion sensor and the trackpad don&#x27;t need a permission. You can change both permissions later in System Settings › Privacy &amp; Security.</p>
+  </section>
+
+  <section id="install">
+    <h2>Install</h2>
+    <ol class="steps">
+      <li>Download MacSenses.dmg and open it.</li>
+      <li>Drag MacSenses to the Applications folder.</li>
+      <li>Open MacSenses from the menu bar, allow Accessibility and calibrate your taps.</li>
+    </ol>
+    <p class="note">MacSenses is signed with a Developer ID and notarized, so macOS opens it normally.</p>
+    <p class="ctas"><a class="btn primary" href="https://github.com/rafabittt/macsenses/releases/latest/download/MacSenses.dmg" data-dl>Download for Mac</a></p>
+  </section>
+
+  <section id="faq">
+    <h2>Questions</h2>
+    <div class="faq">
+      <details><summary>Which Macs does it work on?</summary><p>MacBooks with Apple Silicon (M1 or newer) on macOS 14 Sonoma or later. Intel Macs and desktop Macs don&#x27;t have the motion sensor, so taps won&#x27;t work there.</p></details>
+      <details><summary>Is it really free?</summary><p>Yes. No trial, no subscription, no account. The code is on GitHub under the MIT License.</p></details>
+      <details><summary>Does it send anything anywhere?</summary><p>No. Everything is read and stays on your Mac, with no analytics. The only connection is the update check, which reads the list of versions from GitHub.</p></details>
+      <details><summary>Why isn&#x27;t it on the Mac App Store?</summary><p>macOS has no public API for the motion sensor, the lid angle or raw trackpad fingers, so MacSenses reads them through internal macOS frameworks. That isn&#x27;t allowed on the App Store, and a macOS update could change them. If a sensor stops answering, the app keeps working and shows that it has no reading.</p></details>
+      <details><summary>How accurate are the taps?</summary><p>Taps on a desk were tested on one MacBook. Taps on the lap, taps on the screen and edge slides haven&#x27;t been measured with real fingers yet. After calibration the app shows its own estimate for your taps.</p></details>
+      <details><summary>How do updates work?</summary><p>MacSenses checks for updates by itself and you can also choose Procurar atualizações… in its menu. Updates are the same signed and notarized releases published on GitHub.</p></details>
+      <details><summary>How do I remove it?</summary><p>Quit MacSenses from its menu bar icon, then move it from Applications to the Trash.</p></details>
+    </div>
+  </section>
+
+  <section id="open-source" class="open">
+    <h2>Free and open source (MIT)</h2>
+    <p>Read the code, report a problem or suggest an idea on GitHub. If MacSenses is useful to you, a star on GitHub helps more people find it.</p>
+    <p class="ctas"><a class="btn" href="https://github.com/rafabittt/macsenses">★ Star on GitHub</a></p>
+  </section>
+</main>
+<footer>
+  <p>Made by <a href="https://github.com/rafabittt">Rafael Bittencourt</a> · MacSenses · by <a href="https://github.com/rafabittt">rafabittt</a></p>
+  <p><a href="https://github.com/rafabittt/macsenses">GitHub</a> · <a href="https://github.com/rafabittt/macsenses/releases">Releases</a> · <a href="https://github.com/rafabittt/macsenses/issues">Issues</a> · <a href="https://github.com/rafabittt/macsenses/blob/main/LICENSE">License</a></p>
+</footer>
+<script src="assets/site.js?v=feec23267b" defer></script>
+</body>
+</html>
