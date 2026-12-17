@@ -38,7 +38,7 @@ def size_text(lang):
 
 
 EN = dict(
-    lang="en", path="", other="pt/", other_label="Português", other_hreflang="pt-BR", og_locale="en_US",
+    lang="en", path="", other="pt/", other_label="Português", other_hreflang="pt-BR", og_locale="en_US", og_image="og.jpg",
     title="MacSenses: tap your MacBook to run shortcuts, free Mac app",
     desc="Free, open-source menu bar app for Apple Silicon MacBooks: tap the body or the screen, or slide along a trackpad edge, to run shortcuts.",
     shot_alt="MacSenses window: taps to the left and right of the trackpad, each mapped to a shortcut, with a live vibration trace",
@@ -83,7 +83,7 @@ EN = dict(
 )
 
 PT = dict(
-    lang="pt-BR", path="pt/", other="", other_label="English", other_hreflang="en", og_locale="pt_BR",
+    lang="pt-BR", path="pt/", other="", other_label="English", other_hreflang="en", og_locale="pt_BR", og_image="og-pt.jpg",
     title="MacSenses: atalhos com batidinhas no MacBook, app grátis",
     desc="App grátis e open source para MacBooks com Apple Silicon: bata no corpo, toque na tela ou deslize na borda do trackpad para disparar atalhos.",
     shot_alt="Janela do MacSenses: batidas à esquerda e à direita do trackpad, cada uma ligada a um atalho, com o traço de vibração ao vivo",
@@ -134,6 +134,32 @@ def asset_v(name):
         return hashlib.sha256(f.read()).hexdigest()[:10]
 
 
+
+def _trace():
+    """The app's signature: a vibration trace with the dashed limit line. Only the
+    part of the one tap that crosses the limit is yellow. Decorative, static."""
+    import math
+    pts = []
+    for i in range(0, 761, 4):
+        x = i
+        d = x - 392
+        if d < 0:
+            y = 40 + 1.6 * math.sin(i * 0.9) + 1.1 * math.sin(i * 2.3)
+        else:
+            y = 40 - 36 * math.exp(-d / 26) * math.cos(d / 5.2) + (1.6 * math.sin(i * 0.9) if d > 120 else 0)
+        pts.append(f"{x},{y:.1f}")
+    d = "M" + " L".join(pts)
+    return (
+        '    <svg class="trace" viewBox="0 0 760 80" width="760" height="80" aria-hidden="true" focusable="false">\n'
+        '      <defs><clipPath id="over"><rect x="0" y="0" width="760" height="27"/></clipPath></defs>\n'
+        '      <line class="limit" x1="0" y1="27" x2="760" y2="27"/>\n'
+        f'      <path class="base" d="{d}"/>\n'
+        f'      <path class="hot" d="{d}" clip-path="url(#over)"/>\n'
+        '    </svg>')
+
+
+TRACE = _trace()
+
 def page(t):
     R = "../" if t["path"] else ""
     canonical = SITE + t["path"]
@@ -154,7 +180,7 @@ def page(t):
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in t["faq"]]}
     ld = json.dumps({"@context": "https://schema.org", "@graph": [app, faq_ld]}, ensure_ascii=False)
     what = "\n".join(f'      <li><h3>{e(h)}</h3><p>{e(p)}</p></li>' for h, p in t["what"])
-    gallery = "\n".join(f'      <figure><img src="{R}assets/{n}.webp" alt="{e(a)}" width="1140" height="1158" loading="lazy" decoding="async"></figure>' for n, a in t["gallery"])
+    gallery = "\n".join(f'      <figure><picture><source media="(prefers-color-scheme: dark)" srcset="{R}assets/{n}-dark.webp" width="1520" height="1474"><img src="{R}assets/{n}.webp" alt="{e(a)}" width="1520" height="1474" loading="lazy" decoding="async"></picture></figure>' for n, a in t["gallery"])
     perm = "\n".join(f'      <div class="perm"><h3>{e(h)}</h3><p>{e(p)}</p></div>' for h, p in t["perm"])
     install = "\n".join(f"      <li>{e(s)}</li>" for s in t["install"])
     faq = "\n".join(f'      <details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in t["faq"])
@@ -179,7 +205,7 @@ def page(t):
 <meta property="og:title" content="{e(t['title'])}">
 <meta property="og:description" content="{e(t['desc'])}">
 <meta property="og:url" content="{canonical}">
-<meta property="og:image" content="{SITE}assets/og.jpg">
+<meta property="og:image" content="{SITE}assets/{t['og_image']}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="{e(t['shot_alt'])}">
@@ -187,7 +213,7 @@ def page(t):
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{e(t['title'])}">
 <meta name="twitter:description" content="{e(t['desc'])}">
-<meta name="twitter:image" content="{SITE}assets/og.jpg">
+<meta name="twitter:image" content="{SITE}assets/{t['og_image']}">
 <meta name="twitter:image:alt" content="{e(t['shot_alt'])}">
 <link rel="icon" type="image/png" href="{R}assets/favicon.png">
 <link rel="apple-touch-icon" href="{R}assets/icon-180.png">
@@ -208,9 +234,12 @@ def page(t):
     <p class="lead">{e(t['lead'])}</p>
     <p class="ctas"><a class="btn primary" href="{DOWNLOAD}" data-dl>{e(t['cta'])}</a> <a class="btn" href="{REPO}">{e(t['cta2'])}</a></p>
     <p class="meta">{meta}</p>{lang_note}
+{TRACE}
     <figure class="shot"><picture>
-      <source media="(prefers-color-scheme: dark)" srcset="{R}assets/shot-dark.webp" width="1140" height="1158">
-      <img src="{R}assets/shot-light.webp" alt="{e(t['shot_alt'])}" width="1140" height="1158" fetchpriority="high">
+      <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="{R}assets/shot-narrow-dark.webp" width="990" height="480">
+      <source media="(max-width: 600px)" srcset="{R}assets/shot-narrow-light.webp" width="990" height="480">
+      <source media="(prefers-color-scheme: dark)" srcset="{R}assets/shot-dark.webp" width="1520" height="1474">
+      <img src="{R}assets/shot-light.webp" alt="{e(t['shot_alt'])}" width="1520" height="1474" fetchpriority="high">
     </picture></figure>
   </section>
 
@@ -286,7 +315,7 @@ section.hero{border-top:0;text-align:center;padding:36px 0 64px}
 .icon{display:block;margin:0 auto 18px;filter:drop-shadow(0 12px 24px rgba(0,0,0,.22))}
 .eyebrow{display:inline-block;color:var(--muted);font-size:14px;font-weight:500;margin:0 0 14px;padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
 h1{font-size:clamp(36px,6.2vw,62px);line-height:1.05;letter-spacing:-.03em;font-weight:600;margin:0 auto 18px;max-width:800px;text-wrap:balance}
-h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--accent) 62%,var(--accent) 92%,transparent 92%);padding:0 .08em}
+h1 em{font-style:normal;background:linear-gradient(transparent 80%,var(--accent) 80%,var(--accent) 95%,transparent 95%);padding:0 .06em}
 .lead{font-size:clamp(18px,2.2vw,21px);color:var(--muted);max-width:660px;margin:0 auto 28px;text-wrap:pretty}
 h2{font-size:clamp(26px,3.4vw,34px);line-height:1.15;letter-spacing:-.02em;font-weight:600;margin:0 0 28px}
 h3{font-size:17px;font-weight:600;margin:0 0 6px}
@@ -297,13 +326,18 @@ h3{font-size:17px;font-weight:600;margin:0 0 6px}
 .btn:hover{transform:translateY(-1px)}
 @media (prefers-reduced-motion:reduce){.btn{transition:none}.btn:hover{transform:none}}
 .meta{color:var(--muted);font-size:14px;margin:0 0 4px}
-.shot{margin:40px auto 0;max-width:760px}
+.trace{display:block;width:100%;max-width:760px;height:auto;margin:30px auto 0;overflow:visible}
+.trace path{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.trace .base{stroke:var(--muted);opacity:.55}
+.trace .hot{stroke:var(--accent);stroke-width:2.5;opacity:1}
+.trace .limit{stroke:var(--muted);stroke-width:1;stroke-dasharray:4 5;opacity:.6}
+.shot{margin:18px auto 0;max-width:760px}
 .shot img,.gallery img{display:block;width:100%;height:auto;border-radius:20px;box-shadow:0 0 0 1px var(--line),0 30px 70px -24px rgba(0,0,0,.35)}
 .grid{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
 .grid li,.perm{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
 .features{counter-reset:f}
 .features li{position:relative;padding-top:58px}
-.features li::before{counter-increment:f;content:counter(f,decimal-leading-zero);position:absolute;top:20px;left:22px;font:500 13px/26px ui-monospace,"SF Mono",Menlo,monospace;color:var(--on-accent);background:var(--accent);border-radius:8px;padding:0 8px}
+.features li::before{counter-increment:f;content:counter(f,decimal-leading-zero);position:absolute;top:20px;left:22px;font-size:13px;line-height:26px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--on-accent);background:var(--accent);border-radius:8px;padding:0 8px}
 .grid p,.perm p{margin:0;color:var(--muted)}
 .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;margin-top:40px}
 .gallery figure{margin:0}
@@ -333,6 +367,8 @@ footer a{color:inherit}
   .top{padding:10px 16px}.top nav a{padding:0 10px}
   main{padding:0 18px}
   .icon{width:88px;height:88px}
+  .eyebrow{border-radius:14px;font-size:13px}
+  .trace{margin-top:22px}
   .ctas .btn{flex:1 1 100%}
   #install .ctas .btn{flex:0 1 auto}
   .shot img,.gallery img{border-radius:16px}
