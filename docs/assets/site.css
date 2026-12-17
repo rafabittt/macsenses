@@ -19,7 +19,7 @@ section.hero{border-top:0;text-align:center;padding:36px 0 64px}
 .icon{display:block;margin:0 auto 18px;filter:drop-shadow(0 12px 24px rgba(0,0,0,.22))}
 .eyebrow{display:inline-block;color:var(--muted);font-size:14px;font-weight:500;margin:0 0 14px;padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
 h1{font-size:clamp(36px,6.2vw,62px);line-height:1.05;letter-spacing:-.03em;font-weight:600;margin:0 auto 18px;max-width:800px;text-wrap:balance}
-h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--accent) 62%,var(--accent) 92%,transparent 92%);padding:0 .08em}
+h1 em{font-style:normal;background:linear-gradient(transparent 80%,var(--accent) 80%,var(--accent) 95%,transparent 95%);padding:0 .06em}
 .lead{font-size:clamp(18px,2.2vw,21px);color:var(--muted);max-width:660px;margin:0 auto 28px;text-wrap:pretty}
 h2{font-size:clamp(26px,3.4vw,34px);line-height:1.15;letter-spacing:-.02em;font-weight:600;margin:0 0 28px}
 h3{font-size:17px;font-weight:600;margin:0 0 6px}
@@ -30,13 +30,18 @@ h3{font-size:17px;font-weight:600;margin:0 0 6px}
 .btn:hover{transform:translateY(-1px)}
 @media (prefers-reduced-motion:reduce){.btn{transition:none}.btn:hover{transform:none}}
 .meta{color:var(--muted);font-size:14px;margin:0 0 4px}
-.shot{margin:40px auto 0;max-width:760px}
+.trace{display:block;width:100%;max-width:760px;height:auto;margin:30px auto 0;overflow:visible}
+.trace path{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.trace .base{stroke:var(--muted);opacity:.55}
+.trace .hot{stroke:var(--accent);stroke-width:2.5;opacity:1}
+.trace .limit{stroke:var(--muted);stroke-width:1;stroke-dasharray:4 5;opacity:.6}
+.shot{margin:18px auto 0;max-width:760px}
 .shot img,.gallery img{display:block;width:100%;height:auto;border-radius:20px;box-shadow:0 0 0 1px var(--line),0 30px 70px -24px rgba(0,0,0,.35)}
 .grid{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
 .grid li,.perm{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
 .features{counter-reset:f}
 .features li{position:relative;padding-top:58px}
-.features li::before{counter-increment:f;content:counter(f,decimal-leading-zero);position:absolute;top:20px;left:22px;font:500 13px/26px ui-monospace,"SF Mono",Menlo,monospace;color:var(--on-accent);background:var(--accent);border-radius:8px;padding:0 8px}
+.features li::before{counter-increment:f;content:counter(f,decimal-leading-zero);position:absolute;top:20px;left:22px;font-size:13px;line-height:26px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--on-accent);background:var(--accent);border-radius:8px;padding:0 8px}
 .grid p,.perm p{margin:0;color:var(--muted)}
 .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;margin-top:40px}
 .gallery figure{margin:0}
@@ -66,6 +71,8 @@ footer a{color:inherit}
   .top{padding:10px 16px}.top nav a{padding:0 10px}
   main{padding:0 18px}
   .icon{width:88px;height:88px}
+  .eyebrow{border-radius:14px;font-size:13px}
+  .trace{margin-top:22px}
   .ctas .btn{flex:1 1 100%}
   #install .ctas .btn{flex:0 1 auto}
   .shot img,.gallery img{border-radius:16px}
