@@ -18,7 +18,7 @@ MacSenses reads the motion sensor, lid angle sensor and trackpad that are alread
 - **Taps on the body.** A light tap to the left or right of the trackpad: tap, tap tap or tap tap tap. That's 6 shortcuts.
 - **Taps on the screen.** Split the screen into 4, 6 or 9 zones and give each zone an action.
 - **Trackpad edges.** Slide one finger along an edge to change brightness, volume, keyboard light, music tracks, Spaces, zoom or tabs.
-- **Sensors tab.** Shows where each sensor sits and its live reading.
+- **Sensors tab.** Shows each sensor the app reads and its live reading.
 
 Each action can be a keyboard shortcut, a media key or opening an app. You teach MacSenses your taps once (calibration), for example on a desk and on your lap.
 
