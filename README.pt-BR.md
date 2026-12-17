@@ -18,7 +18,7 @@ O MacSenses lê o sensor de movimento, o sensor de ângulo da tampa e o trackpad
 - **Batidas no corpo.** Uma batidinha à esquerda ou à direita do trackpad: tap, tap tap ou tap tap tap. São 6 atalhos.
 - **Toques na tela.** Divida a tela em 4, 6 ou 9 zonas e dê uma ação para cada uma.
 - **Bordas do trackpad.** Deslize um dedo rente a uma borda para mudar brilho, volume, luz do teclado, faixas da música, mesas (Spaces), zoom ou abas.
-- **Aba Sensores.** Mostra onde fica cada sensor e a leitura ao vivo.
+- **Aba Sensores.** Mostra cada sensor que o app lê e a leitura ao vivo.
 
 Cada ação pode ser um atalho de teclado, uma tecla de mídia ou abrir um app. Você ensina suas batidas uma vez (calibragem), por exemplo na mesa e no colo.
 
