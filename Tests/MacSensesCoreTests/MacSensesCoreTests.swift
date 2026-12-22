@@ -382,13 +382,27 @@ final class StarPromptScheduleTests: XCTestCase {
         XCTAssertTrue(s.isDue(now: day(2), calendar: cal))
     }
 
-    func testAtMostOnceADayAndNotNowAsksAgainLater() {
+    func testNotNowWaitsThirtyDaysThreeTimesInAll() {
         var s = StarPromptSchedule(firstSeen: day(1))
         XCTAssertTrue(s.isDue(now: day(2, 10), calendar: cal))
         s.shown(now: day(2, 10))
         s.answered(.notNow)
-        XCTAssertFalse(s.isDue(now: day(2, 18), calendar: cal))
-        XCTAssertTrue(s.isDue(now: day(3), calendar: cal))
+        XCTAssertFalse(s.isDue(now: day(3), calendar: cal))
+        XCTAssertFalse(s.isDue(now: day(32, 9), calendar: cal))
+        XCTAssertTrue(s.isDue(now: day(32, 10), calendar: cal))
+        s.shown(now: day(32))
+        s.shown(now: day(62))
+        XCTAssertFalse(s.isDue(now: day(400), calendar: cal))
+    }
+
+    func testEarlierVersionsDidNotCount() {
+        func times(_ saved: Int?, _ last: Date?) -> Int {
+            StarPromptSchedule.timesShown(saved: saved, firstSeen: day(1), lastShown: last, calendar: cal)
+        }
+        XCTAssertEqual(times(nil, nil), 0)
+        XCTAssertEqual(times(nil, day(2)), 1)
+        XCTAssertEqual(times(nil, day(6)), 5)
+        XCTAssertEqual(times(2, day(60)), 2)
     }
 
     func testStarOrAlreadyDidStopsForGood() {
