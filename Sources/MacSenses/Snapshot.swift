@@ -23,7 +23,7 @@ func runSnapshot(path: String, arguments: [String]) {
         engine.state.models = ["mesa": TapModel(name: "mesa", meanLeft: [], meanRight: [], channelWeight: [], channelSeparation: [], withinScale: 1, accuracy: 0.94, minStrength: 0.04, strangeLimit: 5)]
         engine.state.pulses = [Pulse(side: .right, known: true)]
         engine.state.toast = Toast(text: "Direita · tap  →  Captura de área", side: .right)
-        engine.state.lastDetail = "Direita · força 0.31 g · placar +0.83 · estranheza 0.9"
+        engine.state.report("Direita · \(force(0.31))", measures: "perfil mesa · placar +0,83 · estranheza 0,9")
     }
     if arguments.contains("--calib") {
         engine.state.calibration = Calibration(place: .lap, step: .left)
@@ -57,7 +57,7 @@ func runSnapshot(path: String, arguments: [String]) {
             }
             engine.state.pulses = [Pulse(zone: 1, known: true)]
             engine.state.toast = Toast(text: "\(grid.name(1))  →  \(acts[1].title)", side: nil)
-            engine.state.lastDetail = "mesa · \(grid.name(1)) · força 0.041 g · margem 0.62 · estranheza 1.1"
+            engine.state.report("\(grid.name(1)) · \(force(0.041, digits: 3))", measures: "perfil mesa · margem 0,62 · estranheza 1,1")
         }
         if arguments.contains("--calib") {
             var cal = Calibration(place: .desk, step: .zone)

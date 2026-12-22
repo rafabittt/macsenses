@@ -16,7 +16,7 @@ struct RootView: View {
                 .padding(.top, 30)
             NoticeArea(engine: engine)
             HStack {
-                Picker("", selection: Binding(get: { state.tab }, set: { state.tab = $0 })) {
+                Picker("Seção", selection: Binding(get: { state.tab }, set: { state.tab = $0 })) {
                     ForEach(Tab.allCases, id: \.self) { Text($0.title).tag($0) }
                 }
                 .pickerStyle(.segmented).labelsHidden().frame(width: 430)
@@ -62,7 +62,7 @@ struct HeaderView: View {
                 LiveDot(engine: engine)
                 Text(statusWord).font(Theme.ui(12, .medium)).foregroundStyle(Theme.secondary)
             }
-            Toggle("", isOn: Binding(get: { state.enabled }, set: { engine.setEnabled($0) }))
+            Toggle("Batidas", isOn: Binding(get: { state.enabled }, set: { engine.setEnabled($0) }))
                 .toggleStyle(.switch).labelsHidden().tint(Theme.accent)
                 .help(state.enabled ? "Desligar as batidas" : "Ligar as batidas")
         }
@@ -174,12 +174,12 @@ struct ModeBar: View {
 
     var body: some View {
         HStack(spacing: 12) {
-            Picker("", selection: Binding(get: { state.mode }, set: { engine.setMode($0) })) {
+            Picker("Modo", selection: Binding(get: { state.mode }, set: { engine.setMode($0) })) {
                 ForEach(Mode.allCases, id: \.self) { Text($0.title).tag($0) }
             }
             .pickerStyle(.segmented).labelsHidden().frame(width: 190)
             if state.mode == .screen {
-                Picker("", selection: Binding(get: { state.grid }, set: { engine.setGrid($0) })) {
+                Picker("Zonas da tela", selection: Binding(get: { state.grid }, set: { engine.setGrid($0) })) {
                     ForEach(ZoneGrid.allCases, id: \.self) { Text($0.title).tag($0) }
                 }
                 .pickerStyle(.segmented).labelsHidden().frame(width: 230)
@@ -1214,11 +1214,21 @@ struct FooterBar: View {
             HStack(spacing: 12) {
                 Text(state.lastDetail.isEmpty ? "Pronto" : state.lastDetail)
                     .font(Theme.mono(11)).foregroundStyle(Theme.muted).lineLimit(1).truncationMode(.tail)
-                Spacer()
+                    .layoutPriority(1)
+                    .help(state.lastMeasures)
+                Spacer(minLength: 0)
                 if state.ignoreTyping && !state.typingGuardActive {
-                    Text("Libere “Monitoramento de Entrada” para ignorar digitação e cliques")
+                    Button { engine.requestInputMonitoring() } label: {
+                        // Versão curta quando a última batida ocupa mais espaço.
+                        ViewThatFits(in: .horizontal) {
+                            Text("Libere “Monitoramento de Entrada” para ignorar digitação e cliques").underline()
+                            Text("Libere “Monitoramento de Entrada”").underline()
+                        }
                         .font(Theme.ui(11)).foregroundStyle(Theme.secondary).lineLimit(1)
-                        .fixedSize().layoutPriority(1)
+                        .frame(maxHeight: .infinity).contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .help("Para ignorar digitação e cliques. Abre o Monitoramento de Entrada nos Ajustes do Sistema")
                 }
                 AuthorSignature()
             }
