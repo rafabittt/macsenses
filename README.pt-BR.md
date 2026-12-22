@@ -67,6 +67,10 @@ swift test          # testes do núcleo
 ./build.sh --run    # monta o MacSenses.app (assinatura ad-hoc) e abre
 ```
 
+## Mais apps grátis
+
+Outros apps de Mac grátis e open source do mesmo autor: [rafabittt.github.io](https://rafabittt.github.io/).
+
 ## Licença
 
 [MIT](LICENSE). Feito por [Rafael Bittencourt](https://github.com/rafabittt) · **by rafabittt**.
