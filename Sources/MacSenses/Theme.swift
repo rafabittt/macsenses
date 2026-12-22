@@ -33,7 +33,7 @@ enum Theme {
     static let well = Color(light: 0xE6E6E3, dark: 0x0F0F10)
     static let ink = Color(light: 0x1B1B1D, dark: 0xF1F1F2)
     static let secondary = Color(light: 0x5C5C61, dark: 0xA2A2A7)
-    static let muted = Color(light: 0x8B8B90, dark: 0x707075)
+    static let muted = Color(light: 0x66666B, dark: 0x8E8E93)
     static let hairline = Color(light: 0xDCDCD9, dark: 0x2E2E31)
 
     // A cor viva: amarelo de instrumento
@@ -41,7 +41,7 @@ enum Theme {
     /// Texto e traços na cor, com contraste sobre as superfícies (6:1 no claro).
     static let accentInk = Color(light: 0x7F5C00, dark: 0xFFD54F)
     static let onAccent = Color(hex: 0x1E1700)
-    static let good = Color(light: 0x2F8A57, dark: 0x5BC48A)
+    static let good = Color(light: 0x28784A, dark: 0x5BC48A)
     static let bad = Color(light: 0xC2412E, dark: 0xF07A66)
 
     // A tela do Mac no desenho é sempre escura, como uma tela de verdade.
@@ -141,6 +141,9 @@ func tapWords(_ count: Int) -> String {
 }
 
 func sideName(_ side: Side) -> String { side == .left ? "Esquerda" : "Direita" }
+
+/// "força 0,31 g".
+func force(_ g: Double, digits: Int = 2) -> String { "força " + reading(g, digits: digits, signed: false) + " g" }
 
 /// Número com vírgula decimal e sinal fixo (para leituras ao vivo que não podem "pular").
 func reading(_ v: Double, digits: Int = 2, signed: Bool = true) -> String {

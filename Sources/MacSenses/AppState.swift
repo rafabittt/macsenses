@@ -105,7 +105,10 @@ final class AppState {
     var typingGuardActive = false
     var pulses: [Pulse] = []
     var toast: Toast?
+    /// Resultado da última batida em poucas palavras (rodapé).
     var lastDetail = ""
+    /// As medidas dessa batida, para diagnóstico (aparecem ao parar o cursor no rodapé).
+    var lastMeasures = ""
     var calibration: Calibration?
     /// Perfil que combinou com a última batida (mesa ou colo).
     var activeProfile: String?
@@ -129,6 +132,9 @@ final class AppState {
         mode == .body ? 0.25 * pow(0.08, sensitivity)
                       : 0.12 * pow(0.08, screenSensitivity)   // tela: 0 → 0,12 g; 1 → 0,0096 g
     }
+
+    /// Mostra no rodapé o que houve com a última batida.
+    func report(_ detail: String, measures: String = "") { lastDetail = detail; lastMeasures = measures }
 
     // MARK: Persistência
 
