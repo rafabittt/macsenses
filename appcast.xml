@@ -6,6 +6,30 @@
     <description>MacSenses updates</description>
     <language>en</language>
     <item>
+      <title>MacSenses 0.1.1</title>
+      <pubDate>Tue, 22 Dec 2026 22:47:44 GMT</pubDate>
+      <sparkle:version>2</sparkle:version>
+      <sparkle:shortVersionString>0.1.1</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <sparkle:fullReleaseNotesLink>https://github.com/rafabittt/macsenses/releases/tag/v0.1.1</sparkle:fullReleaseNotesLink>
+      <description><![CDATA[<h2>MacSenses 0.1.1</h2>
+<ul>
+<li><b>Easier to read.</b> Gray and green text is darker on light windows and brighter on dark ones.</li>
+<li><b>A more useful footer.</b> It shows the last tap clearly, and a button opens the right settings page when Input Monitoring is off.</li>
+<li><b>Named controls.</b> Switches, sections and zones now have names for VoiceOver.</li>
+<li><b>Fewer star requests.</b> After "Not Now", the GitHub star question waits 30 days and shows up three times at most.</li>
+</ul>
+<h3>Em português</h3>
+<ul>
+<li><b>Mais fácil de ler.</b> Os textos em cinza e verde têm mais contraste.</li>
+<li><b>Rodapé mais útil.</b> Mostra o último toque com clareza, e um botão abre o ajuste certo quando falta o Monitoramento de Entrada.</li>
+<li><b>Controles com nome.</b> Chaves, seções e zonas agora têm nome para o VoiceOver.</li>
+<li><b>Menos pedidos de estrela.</b> Depois de "Agora não", o pedido espera 30 dias e aparece no máximo três vezes.</li>
+</ul>
+]]></description>
+      <enclosure url="https://github.com/rafabittt/macsenses/releases/download/v0.1.1/MacSenses.dmg" length="2239342" type="application/octet-stream" sparkle:edSignature="7JJzO/XWoGb6rc5oHqSt3TTCM6DN4cewJnf4cNsTKnqJN/jt3/xoZY8hEhnEcbGQ/j6e+yxVUp30K2TomQXwAQ=="/>
+    </item>
+    <item>
       <title>MacSenses 0.1.0</title>
       <pubDate>Thu, 17 Dec 2026 17:21:19 GMT</pubDate>
       <sparkle:version>1</sparkle:version>
