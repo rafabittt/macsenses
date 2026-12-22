@@ -255,6 +255,13 @@ final class Engine {
         }
     }
 
+    func requestInputMonitoring() {
+        KeyMonitor.requestPermission()
+        if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_ListenEvent") {
+            NSWorkspace.shared.open(url)
+        }
+    }
+
     func requestAccessibility() {
         ShortcutRunner.requestTrust()
         if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility") {
@@ -289,18 +296,18 @@ final class Engine {
         onActivity?()
 
         if !e.accepted {
-            state.lastDetail = "ignorada (\(e.rejectReason ?? "não parece batida"))"
+            state.report("ignorada (\(e.rejectReason ?? "não parece batida"))")
             if state.calibration != nil { state.calibration?.hint = "Isso não pareceu uma batida (\(e.rejectReason ?? "vibração estranha")). Bata seco e solte rápido." }
             return
         }
 
         let dt = e.time - lastKeyAt
         if state.ignoreTyping, state.typingGuardActive, dt > -0.06, dt < 0.30, state.calibration == nil {
-            state.lastDetail = "ignorada (você estava digitando ou clicando)"
+            state.report("ignorada (você estava digitando ou clicando)")
             return
         }
         if state.activeEdge != nil || e.time < edgeQuietUntil {
-            state.lastDetail = "ignorada (dedo deslizando na borda do trackpad)"
+            state.report("ignorada (dedo deslizando na borda do trackpad)")
             return
         }
 
@@ -308,13 +315,13 @@ final class Engine {
         if state.mode == .screen { handleScreenTap(e); return }
 
         guard let c = TapClassifier.classify(e.features, strength: e.strength, models: Array(state.models.values)) else { return }
-        let detail = String(format: "%@ · força %.2f g · placar %+.2f · estranheza %.1f", c.profile ?? "?", e.strength, c.score, c.strangeness)
+        let measures = bodyMeasures(c)
         state.activeProfile = c.profile
         guard let side = c.side else {
-            state.lastDetail = "ignorada (não parece nem esquerda nem direita) · " + detail
+            state.report("ignorada (não parece nem esquerda nem direita)", measures: measures)
             return
         }
-        state.lastDetail = sideName(side) + " · " + detail
+        state.report("\(sideName(side)) · \(force(e.strength))", measures: measures)
         state.lastHitAt = Date()
         pulse(side, known: true)
         for g in grouper.tap(side, at: e.time) { fire(g) }
@@ -326,17 +333,16 @@ final class Engine {
         let grid = state.grid
         let x = ZoneModel.features(e.features, strength: e.strength)
         guard let c = ZoneClassifier.classify(x, strength: e.strength, models: state.currentZoneModels) else {
-            state.lastDetail = "ignorada (falta calibrar a tela em \(grid.count) zonas)"
+            state.report("ignorada (falta calibrar a tela em \(grid.count) zonas)")
             return
         }
         state.activeProfile = c.profile
-        let detail = String(format: "%@ · %@ · força %.3f g · margem %.2f · estranheza %.1f",
-                            c.profile ?? "?", grid.name(c.best), e.strength, c.margin, c.strangeness)
+        let measures = zoneMeasures(c)
         guard let zone = c.zone else {
-            state.lastDetail = "ignorada (não deu para ter certeza da zona) · " + detail
+            state.report("ignorada (não deu para ter certeza da zona)", measures: measures)
             return
         }
-        state.lastDetail = detail
+        state.report("\(grid.name(c.best)) · \(force(e.strength, digits: 3))", measures: measures)
         state.lastHitAt = Date()
         pulse(zone: zone)
         let name = grid.name(zone)
@@ -478,7 +484,7 @@ final class Engine {
             let z = cal.zone
             guard z < cal.zoneTaps.count else { return }
             cal.zoneTaps[z].append(e)
-            cal.hint = String(format: "força %.3f g", e.strength)
+            cal.hint = force(e.strength, digits: 3)
             state.calibration = cal
             pulse(zone: z)
             if cal.zoneTaps[z].count >= Calibration.neededPerZone {
@@ -496,15 +502,14 @@ final class Engine {
                 } else {
                     cal.hint = "Não deu para ter certeza da zona. Bata mais perto do meio dela."
                 }
-                state.lastDetail = String(format: "%@ · %@ · força %.3f g · margem %.2f · estranheza %.1f",
-                                          c.profile ?? "?", cal.grid.name(c.best), e.strength, c.margin, c.strangeness)
+                state.report("\(c.zone.map(cal.grid.name) ?? "ignorada") · \(force(e.strength, digits: 3))", measures: zoneMeasures(c))
                 state.calibration = cal
                 return
             }
             guard let c = TapClassifier.classify(e.features, strength: e.strength, models: Array(state.models.values)) else { return }
             cal.testTotal += 1
             if let side = c.side { cal.testKnown += 1; pulse(side, known: true) } else { cal.hint = "Não reconheci esse toque (nem esquerda, nem direita)." }
-            state.lastDetail = String(format: "%@ · força %.2f g · placar %+.2f · estranheza %.1f", c.profile ?? "?", e.strength, c.score, c.strangeness)
+            state.report((c.side.map(sideName) ?? "ignorada") + " · " + force(e.strength), measures: bodyMeasures(c))
             state.calibration = cal
         }
     }
@@ -557,6 +562,14 @@ final class Engine {
         cal.step = .test
         cal.hint = ""
         state.calibration = cal
+    }
+
+    private func bodyMeasures(_ c: Classification) -> String {
+        "perfil \(c.profile ?? "?") · placar \(reading(c.score)) · estranheza \(reading(c.strangeness, digits: 1, signed: false))"
+    }
+
+    private func zoneMeasures(_ c: ZoneClassification) -> String {
+        "perfil \(c.profile ?? "?") · margem \(reading(c.margin, signed: false)) · estranheza \(reading(c.strangeness, digits: 1, signed: false))"
     }
 
     private static var supportDir: URL? {
