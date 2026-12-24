@@ -6,6 +6,26 @@
     <description>MacSenses updates</description>
     <language>en</language>
     <item>
+      <title>MacSenses 0.1.2</title>
+      <pubDate>Thu, 24 Dec 2026 01:49:43 GMT</pubDate>
+      <sparkle:version>3</sparkle:version>
+      <sparkle:shortVersionString>0.1.2</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <sparkle:fullReleaseNotesLink>https://github.com/rafabittt/macsenses/releases/tag/v0.1.2</sparkle:fullReleaseNotesLink>
+      <description><![CDATA[<h2>MacSenses 0.1.2</h2>
+<ul>
+<li><b>New icon.</b> A finger tapping, with the tap spreading out in rings. It replaces the old pulse line in the app, in the window and on the website.</li>
+<li><b>New menu bar symbol.</b> The menu bar now shows a tapping hand, which fills in for a moment when a tap is recognised.</li>
+</ul>
+<h3>Em português</h3>
+<ul>
+<li><b>Ícone novo.</b> Um dedo tocando e a onda do toque se espalhando, no lugar da linha de pulso.</li>
+<li><b>Símbolo novo na barra de menus.</b> Agora é uma mão tocando, que fica preenchida por um instante quando um toque é reconhecido.</li>
+</ul>
+]]></description>
+      <enclosure url="https://github.com/rafabittt/macsenses/releases/download/v0.1.2/MacSenses.dmg" length="3279203" type="application/octet-stream" sparkle:edSignature="RWG1LdUX9dMuujkpWjKgkC4Q2tr9+WPOFpIeUVM67tyFEY7zthh/DE2nPpMOOfMYyeeNcxxFsn8cg8hCOZtxAA=="/>
+    </item>
+    <item>
       <title>MacSenses 0.1.1</title>
       <pubDate>Tue, 22 Dec 2026 22:47:44 GMT</pubDate>
       <sparkle:version>2</sparkle:version>
