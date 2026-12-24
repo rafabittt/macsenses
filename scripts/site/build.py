@@ -21,7 +21,7 @@ REPO = "https://github.com/rafabittt/macsenses"
 DEV = "https://github.com/rafabittt"
 DOWNLOAD = REPO + "/releases/latest/download/MacSenses.dmg"
 ALL_APPS = "https://rafabittt.github.io/"
-LASTMOD = "2026-12-22"  # update when the page text changes
+LASTMOD = "2026-12-23"  # update when the page text changes
 ALTS = (f'<xhtml:link rel="alternate" hreflang="en" href="{SITE}"/>'
         f'<xhtml:link rel="alternate" hreflang="pt-BR" href="{SITE}pt/"/>'
         f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE}"/>')
