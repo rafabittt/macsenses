@@ -1,78 +1,103 @@
-// Gera Resources/AppIcon.icns: grafite com um pulso de vibração amarelo (o traço de sismógrafo do app).
+// Gera o ícone do MacSenses: um dedo tocando e a onda do toque se espalhando, sobre amarelo.
+// Escreve Resources/AppIcon.icns, Resources/icon-1024.png e os ícones do site (docs/assets).
 // Uso: swift scripts/make-icon.swift
 import AppKit
 import CoreGraphics
 
-func draw(_ s: CGFloat) -> NSImage {
-    let img = NSImage(size: NSSize(width: s, height: s))
-    img.lockFocus()
-    let ctx = NSGraphicsContext.current!.cgContext
-    let rect = CGRect(x: s * 0.1, y: s * 0.1, width: s * 0.8, height: s * 0.8)
-    let squircle = CGPath(roundedRect: rect, cornerWidth: s * 0.18, cornerHeight: s * 0.18, transform: nil)
-    // Sombra curta e neutra
-    ctx.saveGState()
-    ctx.setShadow(offset: CGSize(width: 0, height: -s * 0.012), blur: s * 0.03, color: NSColor.black.withAlphaComponent(0.3).cgColor)
-    ctx.addPath(squircle); ctx.setFillColor(NSColor(hex: 0x1C1C1E).cgColor); ctx.fillPath()
-    ctx.restoreGState()
-    ctx.saveGState()
-    ctx.addPath(squircle); ctx.clip()
-    // Leve mudança de tom dentro do mesmo grafite (sem trocar de cor)
-    let grad = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(),
-                          colors: [NSColor(hex: 0x2A2A2D).cgColor, NSColor(hex: 0x18181A).cgColor] as CFArray, locations: [0, 1])!
-    ctx.drawLinearGradient(grad, start: CGPoint(x: 0, y: s * 0.9), end: CGPoint(x: 0, y: s * 0.1), options: [])
-    // Linha de base fraca (a escala do instrumento)
-    ctx.setStrokeColor(NSColor.white.withAlphaComponent(0.08).cgColor)
-    ctx.setLineWidth(s * 0.006)
-    for y in [0.32, 0.68] {
-        ctx.move(to: CGPoint(x: s * 0.18, y: s * y)); ctx.addLine(to: CGPoint(x: s * 0.82, y: s * y))
-    }
-    ctx.strokePath()
-    // O pulso
-    let pts: [(CGFloat, CGFloat)] = [(0.0, 0.5), (0.28, 0.5), (0.38, 0.70), (0.48, 0.05), (0.58, 0.95), (0.68, 0.38), (0.76, 0.5), (1.0, 0.5)]
-    let box = CGRect(x: s * 0.2, y: s * 0.24, width: s * 0.6, height: s * 0.52)
-    let path = CGMutablePath()
-    for (i, p) in pts.enumerated() {
-        let pt = CGPoint(x: box.minX + p.0 * box.width, y: box.minY + p.1 * box.height)
-        if i == 0 { path.move(to: pt) } else { path.addLine(to: pt) }
-    }
-    ctx.addPath(path)
-    ctx.setStrokeColor(NSColor(hex: 0xFFCB2E).cgColor)
-    ctx.setLineWidth(s * 0.05); ctx.setLineCap(.round); ctx.setLineJoin(.round)
-    ctx.strokePath()
-    ctx.restoreGState()
-    // Borda fina para separar do fundo escuro
-    ctx.addPath(squircle)
-    ctx.setStrokeColor(NSColor.white.withAlphaComponent(0.10).cgColor)
-    ctx.setLineWidth(s * 0.004)
-    ctx.strokePath()
-    img.unlockFocus()
-    return img
+func rgb(_ hex: UInt32, _ alpha: CGFloat = 1) -> CGColor {
+    CGColor(srgbRed: CGFloat((hex >> 16) & 0xFF) / 255, green: CGFloat((hex >> 8) & 0xFF) / 255, blue: CGFloat(hex & 0xFF) / 255, alpha: alpha)
 }
 
-extension NSColor {
-    convenience init(hex: UInt32) {
-        self.init(srgbRed: CGFloat((hex >> 16) & 0xFF) / 255, green: CGFloat((hex >> 8) & 0xFF) / 255,
-                  blue: CGFloat(hex & 0xFF) / 255, alpha: 1)
-    }
+func gradient(_ stops: [(CGFloat, CGColor)]) -> CGGradient {
+    CGGradient(colorsSpace: CGColorSpace(name: CGColorSpace.sRGB)!, colors: stops.map(\.1) as CFArray, locations: stops.map(\.0))!
 }
 
-func png(_ img: NSImage, _ px: Int, to path: String) {
-    let rep = NSBitmapImageRep(bitmapDataPlanes: nil, pixelsWide: px, pixelsHigh: px, bitsPerSample: 8, samplesPerPixel: 4,
-                               hasAlpha: true, isPlanar: false, colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0)!
-    NSGraphicsContext.saveGraphicsState()
-    NSGraphicsContext.current = NSGraphicsContext(bitmapImageRep: rep)
-    img.draw(in: NSRect(x: 0, y: 0, width: px, height: px))
-    NSGraphicsContext.restoreGraphicsState()
-    try! rep.representation(using: .png, properties: [:])!.write(to: URL(fileURLWithPath: path))
+/// Desenha numa grade de 100 × 100 com o zero no canto de cima. Cada tamanho é desenhado de
+/// novo (não é uma foto reduzida); nos muito pequenos somem os detalhes que virariam borrão.
+func draw(_ px: Int) -> CGImage {
+    let s = CGFloat(px), u = s / 100
+    let small = px <= 32
+    let ctx = CGContext(data: nil, width: px, height: px, bitsPerComponent: 8, bytesPerRow: 0,
+                        space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+    ctx.translateBy(x: 0, y: s)
+    ctx.scaleBy(x: u, y: -u)
+
+    // Fundo amarelo com sombra curta (a sombra usa pixels, com o eixo y para cima)
+    let tile = CGPath(roundedRect: CGRect(x: 9, y: 9, width: 82, height: 82), cornerWidth: 19, cornerHeight: 19, transform: nil)
+    ctx.saveGState()
+    ctx.setShadow(offset: CGSize(width: 0, height: -2 * u), blur: 5 * u, color: rgb(0x000000, 0.3))
+    ctx.addPath(tile); ctx.setFillColor(rgb(0xFFC825)); ctx.fillPath()
+    ctx.restoreGState()
+    ctx.addPath(tile); ctx.clip()
+    ctx.drawLinearGradient(gradient([(0, rgb(0xFFE985)), (0.5, rgb(0xFFC825)), (1, rgb(0xF5A300))]),
+                           start: CGPoint(x: 17, y: 9), end: CGPoint(x: 83, y: 91), options: [.drawsBeforeStartLocation, .drawsAfterEndLocation])
+    ctx.drawRadialGradient(gradient([(0, rgb(0xFFFFFF, 0.4)), (1, rgb(0xFFFFFF, 0))]),
+                           startCenter: CGPoint(x: 34, y: 17), startRadius: 0, endCenter: CGPoint(x: 34, y: 17), endRadius: 66, options: [])
+
+    // A onda do toque
+    let tip = CGPoint(x: 43, y: 42)
+    let rings: [(CGFloat, CGFloat, CGFloat)] = small ? [(23, 6, 0.95), (34.5, 5, 0.5)] : [(22, 4, 0.95), (31, 3.4, 0.6), (40, 2.8, 0.32)]
+    for (radius, width, alpha) in rings {
+        ctx.setStrokeColor(rgb(0x3A2900, alpha)); ctx.setLineWidth(width)
+        ctx.strokeEllipse(in: CGRect(x: tip.x - radius, y: tip.y - radius, width: radius * 2, height: radius * 2))
+    }
+
+    // O dedo, inclinado, entrando pelo canto de baixo
+    ctx.translateBy(x: tip.x, y: tip.y); ctx.rotate(by: -38 * .pi / 180); ctx.translateBy(x: -tip.x, y: -tip.y)
+    let finger = CGMutablePath()
+    finger.move(to: CGPoint(x: 27, y: 48))
+    finger.addArc(center: CGPoint(x: 43, y: 48), radius: 16, startAngle: .pi, endAngle: 0, clockwise: false)
+    finger.addQuadCurve(to: CGPoint(x: 60.5, y: 65), control: CGPoint(x: 59, y: 57))
+    finger.addLine(to: CGPoint(x: 60.5, y: 120)); finger.addLine(to: CGPoint(x: 25.5, y: 120)); finger.addLine(to: CGPoint(x: 25.5, y: 65))
+    finger.addQuadCurve(to: CGPoint(x: 27, y: 48), control: CGPoint(x: 27, y: 57))
+    finger.closeSubpath()
+    ctx.saveGState()
+    ctx.setShadow(offset: CGSize(width: 0, height: -1.8 * u), blur: 4.5 * u, color: rgb(0x6B4300, 0.45))
+    ctx.addPath(finger); ctx.setFillColor(rgb(0xFFFFFF)); ctx.fillPath()
+    ctx.restoreGState()
+    ctx.saveGState()
+    ctx.addPath(finger); ctx.clip()
+    ctx.drawLinearGradient(gradient([(0, rgb(0xFFFFFF)), (1, rgb(0xEFE7D2))]), start: CGPoint(x: 43, y: 32), end: CGPoint(x: 43, y: 112), options: [.drawsAfterEndLocation])
+    ctx.restoreGState()
+
+    // A unha
+    let nail = CGMutablePath()
+    nail.move(to: CGPoint(x: 33.5, y: 48)); nail.addLine(to: CGPoint(x: 33.5, y: 45))
+    nail.addArc(center: CGPoint(x: 43, y: 45), radius: 9.5, startAngle: .pi, endAngle: 0, clockwise: false)
+    nail.addLine(to: CGPoint(x: 52.5, y: 48))
+    nail.addQuadCurve(to: CGPoint(x: 47.5, y: 53), control: CGPoint(x: 52.5, y: 53))
+    nail.addLine(to: CGPoint(x: 38.5, y: 53))
+    nail.addQuadCurve(to: CGPoint(x: 33.5, y: 48), control: CGPoint(x: 33.5, y: 53))
+    nail.closeSubpath()
+    ctx.addPath(nail); ctx.setFillColor(rgb(small ? 0xF7B500 : 0xFFCB2E)); ctx.fillPath()
+
+    // A dobra do dedo
+    if !small {
+        ctx.move(to: CGPoint(x: 36, y: 66)); ctx.addQuadCurve(to: CGPoint(x: 50, y: 66), control: CGPoint(x: 43, y: 69.5))
+        ctx.setStrokeColor(rgb(0xD9C48E)); ctx.setLineWidth(2); ctx.setLineCap(.round); ctx.strokePath()
+    }
+    return ctx.makeImage()!
+}
+
+func png(_ px: Int, to path: String) {
+    try! NSBitmapImageRep(cgImage: draw(px)).representation(using: .png, properties: [:])!.write(to: URL(fileURLWithPath: path))
 }
 
 let root = URL(fileURLWithPath: CommandLine.arguments[0]).deletingLastPathComponent().deletingLastPathComponent().path
 let set = root + "/Resources/AppIcon.iconset"
 try? FileManager.default.removeItem(atPath: set)
 try! FileManager.default.createDirectory(atPath: set, withIntermediateDirectories: true)
-let big = draw(1024)
-png(big, 1024, to: root + "/Resources/icon-1024.png")
-for (base, retina, px) in [(16, false, 16), (16, true, 32), (32, false, 32), (32, true, 64), (128, false, 128), (128, true, 256),
-                           (256, false, 256), (256, true, 512), (512, false, 512), (512, true, 1024)] {
-    png(big, px, to: "\(set)/icon_\(base)x\(base)\(retina ? "@2x" : "").png")
+for base in [16, 32, 128, 256, 512] {
+    png(base, to: "\(set)/icon_\(base)x\(base).png")
+    png(base * 2, to: "\(set)/icon_\(base)x\(base)@2x.png")
 }
+let pack = Process()
+pack.executableURL = URL(fileURLWithPath: "/usr/bin/iconutil")
+pack.arguments = ["-c", "icns", set, "-o", root + "/Resources/AppIcon.icns"]
+try! pack.run()
+pack.waitUntilExit()
+guard pack.terminationStatus == 0 else { fatalError("iconutil falhou") }
+try! FileManager.default.removeItem(atPath: set)
+png(1024, to: root + "/Resources/icon-1024.png")
+png(64, to: root + "/docs/assets/favicon.png")
+for px in [180, 256, 512] { png(px, to: "\(root)/docs/assets/icon-\(px).png") }

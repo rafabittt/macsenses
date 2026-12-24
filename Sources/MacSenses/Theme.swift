@@ -107,31 +107,19 @@ struct QuietButton: ButtonStyle {
     }
 }
 
-/// Marca do MacSenses: um pulso de vibração amarelo sobre grafite (o mesmo desenho do ícone).
+/// Marca do MacSenses: o próprio ícone do app (o dedo e a onda do toque).
 struct BrandMark: View {
     var size: CGFloat = 28
+    /// O desenho ocupa 82% da imagem; o resto é a margem da sombra, que aqui não conta no tamanho.
+    private static let icon: NSImage = Bundle.main.url(forResource: "AppIcon", withExtension: "icns")
+        .flatMap { NSImage(contentsOf: $0) } ?? NSApplication.shared.applicationIconImage
     var body: some View {
-        ZStack {
-            RoundedRectangle(cornerRadius: size * 0.26, style: .continuous).fill(Color(hex: 0x1C1C1E))
-            RoundedRectangle(cornerRadius: size * 0.26, style: .continuous).strokeBorder(.white.opacity(0.10), lineWidth: 1)
-            PulseShape()
-                .stroke(Color(hex: 0xFFCB2E), style: StrokeStyle(lineWidth: max(1.6, size * 0.075), lineCap: .round, lineJoin: .round))
-                .padding(size * 0.2)
-        }
-        .frame(width: size, height: size)
-    }
-}
-
-/// Traço de sismógrafo: linha calma, um pico, linha calma.
-struct PulseShape: Shape {
-    func path(in r: CGRect) -> Path {
-        let pts: [(CGFloat, CGFloat)] = [(0, 0.5), (0.28, 0.5), (0.38, 0.30), (0.48, 0.95), (0.58, 0.05), (0.68, 0.62), (0.76, 0.5), (1, 0.5)]
-        var p = Path()
-        for (i, q) in pts.enumerated() {
-            let pt = CGPoint(x: r.minX + q.0 * r.width, y: r.minY + q.1 * r.height)
-            if i == 0 { p.move(to: pt) } else { p.addLine(to: pt) }
-        }
-        return p
+        Image(nsImage: Self.icon)
+            .resizable()
+            .interpolation(.high)
+            .frame(width: size / 0.82, height: size / 0.82)
+            .padding(size * (1 - 1 / 0.82) / 2)
+            .accessibilityHidden(true)
     }
 }
 

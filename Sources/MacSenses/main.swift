@@ -81,7 +81,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSMenu
     }
 
     private func icon(filled: Bool) -> NSImage? {
-        let img = NSImage(systemSymbolName: filled ? "waveform.path.ecg.rectangle.fill" : "waveform.path.ecg", accessibilityDescription: "MacSenses")
+        let img = NSImage(systemSymbolName: filled ? "hand.tap.fill" : "hand.tap", accessibilityDescription: "MacSenses")
         img?.isTemplate = true
         return img
     }
