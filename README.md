@@ -2,7 +2,7 @@
 
 <h1 align="center">MacSenses</h1>
 
-<p align="center">Tap your MacBook, tap its screen or slide along the trackpad edges to run shortcuts.<br>
+<p align="center">Tap or knock on your MacBook, tap its screen or slide along the trackpad edges to run shortcuts.<br>
 A free, open-source menu bar app for Apple Silicon MacBooks.</p>
 
 <p align="center">
@@ -15,9 +15,9 @@ A free, open-source menu bar app for Apple Silicon MacBooks.</p>
 
 MacSenses reads the motion sensor, lid angle sensor and trackpad that are already inside your MacBook and turns small gestures into shortcuts:
 
-- **Taps on the body.** A light tap to the left or right of the trackpad: tap, tap tap or tap tap tap. That's 6 shortcuts.
+- **Taps on the body.** A light tap or knock on the palm rest, to the left or right of the trackpad: tap, tap tap or tap tap tap. That's 6 shortcuts.
 - **Taps on the screen.** Split the screen into 4, 6 or 9 zones and give each zone an action.
-- **Trackpad edges.** Slide one finger along an edge to change brightness, volume, keyboard light, music tracks, Spaces, zoom or tabs.
+- **Trackpad edges.** Slide one finger along the left edge for brightness and the right edge for volume. An edge can also control keyboard light, music tracks, Spaces, zoom or tabs.
 - **Sensors tab.** Shows each sensor the app reads and its live reading.
 
 Each action can be a keyboard shortcut, a media key or opening an app. You teach MacSenses your taps once (calibration), for example on a desk and on your lap.
@@ -26,7 +26,8 @@ Each action can be a keyboard shortcut, a media key or opening an app. You teach
 
 ## Requirements
 
-- A MacBook with Apple Silicon (M1 or newer). Intel Macs and desktop Macs don't have the motion sensor.
+- A Mac with Apple Silicon. Intel Macs are not supported.
+- For taps, a MacBook with the motion sensor. [Public reports](https://github.com/olvvier/apple-silicon-accelerometer) from developers who read the same sensor point to the MacBook Air with M2 or newer and the MacBook Pro with M1 Pro, M1 Max, M2 or newer. The M1 MacBook Air and the 13-inch M1 MacBook Pro (2020) are reported not to have it, and desktop Macs don't either. Without the sensor, the app opens and says so.
 - macOS 14 Sonoma or newer.
 
 ## Install
