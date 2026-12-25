@@ -21,6 +21,7 @@ REPO = "https://github.com/rafabittt/macsenses"
 DEV = "https://github.com/rafabittt"
 DOWNLOAD = REPO + "/releases/latest/download/MacSenses.dmg"
 ALL_APPS = "https://rafabitt.com.br/"
+SENSOR_SOURCE = "https://github.com/olvvier/apple-silicon-accelerometer"  # public reports of which chips have the motion sensor
 LASTMOD = "2026-12-25"  # update when the page text changes
 ALTS = (f'<xhtml:link rel="alternate" hreflang="en" href="{SITE}"/>'
         f'<xhtml:link rel="alternate" hreflang="pt-BR" href="{SITE}pt/"/>'
@@ -40,24 +41,33 @@ def size_text(lang):
 
 EN = dict(
     lang="en", path="", other="pt/", other_label="Português", other_hreflang="pt-BR", og_locale="en_US", og_image="og.jpg",
-    title="MacSenses: tap your MacBook to run shortcuts, free Mac app",
-    desc="Free, open-source menu bar app for Apple Silicon MacBooks: tap the body or the screen, or slide along a trackpad edge, to run shortcuts.",
+    title="Tap or knock on your MacBook to run shortcuts | MacSenses",
+    desc="Free Mac app: knock or tap on your MacBook to press a keyboard shortcut, or slide along the trackpad edge for volume and brightness. Open source.",
     shot_alt="MacSenses window: taps to the left and right of the trackpad, each mapped to a shortcut, with a live vibration trace",
     eyebrow="Free and open source · Apple Silicon MacBooks · macOS 14 or later",
-    h1="Your MacBook can <em>feel</em> your taps.",
-    lead="MacSenses reads the motion sensor, lid angle and trackpad already inside your MacBook. A light tap on the body, a touch on the screen or a slide along a trackpad edge runs the shortcut you chose.",
+    h1="Tap your MacBook to <em>run a shortcut</em>.",
+    lead="MacSenses is a free menu bar app for Apple Silicon MacBooks. Knock lightly beside the trackpad, tap the screen or slide a finger along a trackpad edge, and it presses the shortcut you chose.",
     cta="Download for Mac", cta2="View on GitHub",
     meta="Version <span data-version>{v}</span>{size} · Apple Silicon only · Signed and notarized",
     lang_note="The app's interface is in Brazilian Portuguese for now.",
     what_h="What it does",
-    what=[("Taps on the body", "Tap lightly to the left or right of the trackpad: tap, tap tap or tap tap tap. That's six shortcuts without touching the keyboard."),
-          ("Taps on the screen", "Split the screen into 4, 6 or 9 zones and give each one an action. MacSenses warns you if the lid angle changed since calibration."),
-          ("Trackpad edges", "Slide one finger along an edge for brightness, volume, keyboard light, music tracks, Spaces, zoom or tabs."),
-          ("Your shortcuts", "Each gesture can press a keyboard shortcut, a media key or open an app."),
+    what=[("Tap or knock on the body", "Tap the palm rest lightly to the left or right of the trackpad: tap, tap tap or tap tap tap. That's six shortcuts without touching the keyboard."),
+          ("Tap the screen", "Split the screen into 4, 6 or 9 zones and give each one an action. MacSenses warns you if the lid angle changed since calibration."),
+          ("Volume and brightness on the trackpad edge", "Slide one finger along the left edge for brightness and the right edge for volume. An edge can also control keyboard light, music tracks, Spaces, zoom or tabs."),
+          ("Your shortcuts", "Each tap can press a keyboard shortcut or a media key, or open an app: play or pause, mute, take a screenshot, show Mission Control."),
           ("Learns your taps", "A short calibration teaches it how your taps feel, on a desk and on your lap. Taps that are too light or unclear are ignored."),
           ("See the sensors", "The Sensors tab shows each sensor the app reads and its live reading.")],
     gallery=[("shot-edges", "Trackpad edges tab: brightness on the left edge, volume on the right, music tracks on the bottom"),
              ("shot-sensors", "Sensors tab: a MacBook seen from above with the motion sensor, lid hinge and trackpad marked, plus live readings")],
+    compat_h="Which MacBooks it works on",
+    compat_cols=("Mac", "Taps on the body and screen", "Trackpad edges"),
+    compat=[("MacBook Air with M2 or newer", "Has the motion sensor", "Supported"),
+            ("MacBook Pro with M1 Pro, M1 Max, M2 or newer", "Has the motion sensor", "Supported"),
+            ("MacBook Air M1 and 13-inch MacBook Pro M1 (2020)", "No motion sensor", "Should work, not tested"),
+            ("Mac mini, iMac, Mac Studio, Mac Pro", "No motion sensor", "Not tested with a Magic Trackpad"),
+            ("Any Intel Mac", "Not supported", "Not supported")],
+    compat_note="You need macOS 14 Sonoma or later. MacSenses was tested on one MacBook, with taps on a desk; screen taps and edge slides haven't been measured with real fingers yet. Apple doesn't publish which models have the motion sensor, so this list follows",
+    compat_link="public reports from developers who read it", compat_end=". If your Mac doesn't have it, the app opens and tells you.",
     perm_h="Permissions, and why",
     perm=[("Accessibility (required)", "To send the shortcut you picked and to hold the cursor still while you slide along a trackpad edge."),
           ("Input Monitoring (optional)", "Only to know when you type or click, so those aren't read as taps. MacSenses never records which key you pressed.")],
@@ -66,43 +76,59 @@ EN = dict(
     install=["Download MacSenses.dmg and open it.", "Drag MacSenses to the Applications folder.", "Open MacSenses from the menu bar, allow Accessibility and calibrate your taps."],
     install_note="MacSenses is signed with a Developer ID and notarized, so macOS opens it normally.",
     faq_h="Questions",
-    faq=[("Which Macs does it work on?", "MacBooks with Apple Silicon (M1 or newer) on macOS 14 Sonoma or later. Intel Macs and desktop Macs don't have the motion sensor, so taps won't work there."),
+    faq=[("How do I run shortcuts by tapping my MacBook?", "Install MacSenses, allow Accessibility and do the short calibration. Then pick a keyboard shortcut, media key or app for each tap: tap, tap tap or tap tap tap, to the left or right of the trackpad."),
+         ("Is there Back Tap for Mac, like on the iPhone?", "macOS doesn't come with Back Tap. MacSenses does something similar on a MacBook: you tap the palm rest, to the left or right of the trackpad, and it runs the action you chose."),
+         ("Can I change volume and brightness from the trackpad edge?", "Yes. Out of the box, the left edge controls brightness and the right edge controls volume. You can change what each of the four edges does or turn an edge off."),
+         ("Which MacBooks does it work on?", "Taps need the motion sensor, which is reported on the MacBook Air with M2 or newer and on the MacBook Pro with M1 Pro, M1 Max, M2 or newer. The M1 MacBook Air and the 13-inch M1 MacBook Pro are reported not to have it. MacSenses needs macOS 14 Sonoma or later and doesn't run on Intel Macs."),
          ("Is it really free?", "Yes. No trial, no subscription, no account. The code is on GitHub under the MIT License."),
-         ("Does it send anything anywhere?", "No. Everything is read and stays on your Mac, with no analytics. The only connection is the update check, which reads the list of versions from GitHub."),
-         ("Why isn't it on the Mac App Store?", "macOS has no public API for the motion sensor, the lid angle or raw trackpad fingers, so MacSenses reads them through internal macOS frameworks. That isn't allowed on the App Store, and a macOS update could change them. If a sensor stops answering, the app keeps working and shows that it has no reading."),
+         ("Will typing set it off?", "MacSenses can ignore taps while you type or click. For that it needs the optional Input Monitoring permission, which tells it when a key was pressed, never which one."),
+         ("Can it run a shortcut from Apple's Shortcuts app?", "Not directly. A tap can press a keyboard shortcut or a media key, or open an app."),
+         ("Does it send anything anywhere?", "No. Everything is read and stays on your Mac, with no analytics. It doesn't use the microphone or the camera. The only connection is the update check, which reads the list of versions from GitHub."),
          ("How accurate are the taps?", "Taps on a desk were tested on one MacBook. Taps on the lap, taps on the screen and edge slides haven't been measured with real fingers yet. After calibration the app shows its own estimate for your taps."),
-         ("How do updates work?", "MacSenses checks for updates by itself and you can also choose Procurar atualizações… (Check for Updates) in its menu. Updates are the same signed and notarized releases published on GitHub."),
-         ("How do I run shortcuts by tapping my MacBook?", "Install MacSenses, allow Accessibility and do the short calibration. Then pick a shortcut, media key or app for each tap: tap, tap tap or tap tap tap, to the left or right of the trackpad."),
+         ("Why isn't it on the Mac App Store?", "macOS has no public API for the motion sensor, the lid angle or raw trackpad fingers, so MacSenses reads them through internal macOS frameworks. That isn't allowed on the App Store, and a macOS update could change them. If a sensor stops answering, the app keeps working and shows that it has no reading."),
          ("Is the app in English?", "Not yet. The interface is in Brazilian Portuguese for now. This site and the README are in English."),
+         ("How do updates work?", "MacSenses checks for updates by itself and you can also choose Procurar atualizações… (Check for Updates) in its menu. Updates are the same signed and notarized releases published on GitHub."),
          ("How do I remove it?", "Quit MacSenses from its menu bar icon, then move it from Applications to the Trash.")],
     open_h="Free and open source (MIT)",
     open_p="Read the code, report a problem or suggest an idea on GitHub. If MacSenses is useful to you, a star on GitHub helps more people find it.",
     open_cta="Star on GitHub",
     made='Made by <a href="' + DEV + '">Rafael Bittencourt</a>',
     links=[("More free apps", ALL_APPS), ("GitHub", REPO), ("Releases", REPO + "/releases"), ("Issues", REPO + "/issues"), ("License", REPO + "/blob/main/LICENSE")],
+    more_label="More free Mac apps by the same author:",
+    more=[("Legroom, a Mac cleaner", "legroom"), ("TabView, window previews in the Dock", "tabview"),
+          ("Tectec, mechanical keyboard sounds", "tectec"), ("lilbuddy, pixel pets in the notch", "lilbuddy")],
     skip="Skip to content",
 )
 
 PT = dict(
     lang="pt-BR", path="pt/", other="", other_label="English", other_hreflang="en", og_locale="pt_BR", og_image="og-pt.jpg",
-    title="MacSenses: atalhos com batidinhas no MacBook, app grátis",
-    desc="App grátis e open source para MacBooks com Apple Silicon: bata no corpo, toque na tela ou deslize na borda do trackpad para disparar atalhos.",
+    title="Atalhos com batidinhas e gestos no MacBook | MacSenses",
+    desc="App grátis para Mac: dê uma batidinha no MacBook para disparar um atalho ou deslize na borda do trackpad para mudar volume e brilho. Código aberto.",
     shot_alt="Janela do MacSenses: batidas à esquerda e à direita do trackpad, cada uma ligada a um atalho, com o traço de vibração ao vivo",
     eyebrow="Grátis e open source · MacBooks com Apple Silicon · macOS 14 ou superior",
-    h1="Seu MacBook <em>sente</em> suas batidinhas.",
-    lead="O MacSenses lê o sensor de movimento, o ângulo da tampa e o trackpad que já existem no seu MacBook. Uma batidinha no corpo, um toque na tela ou um deslize na borda do trackpad dispara o atalho que você escolheu.",
+    h1="Uma batidinha no MacBook <em>vira atalho</em>.",
+    lead="O MacSenses é um app grátis de barra de menus para MacBooks com Apple Silicon. Bata de leve ao lado do trackpad, toque na tela ou deslize o dedo na borda do trackpad, e ele dispara o atalho que você escolheu.",
     cta="Baixar para Mac", cta2="Ver no GitHub",
     meta="Versão <span data-version>{v}</span>{size} · Só Apple Silicon · Assinado e notarizado",
     lang_note="",
     what_h="O que ele faz",
-    what=[("Batidas no corpo", "Bata de leve à esquerda ou à direita do trackpad: tap, tap tap ou tap tap tap. São seis atalhos sem encostar no teclado."),
+    what=[("Batidinhas no corpo", "Bata de leve no apoio das mãos, à esquerda ou à direita do trackpad: tap, tap tap ou tap tap tap. São seis atalhos sem encostar no teclado."),
           ("Toques na tela", "Divida a tela em 4, 6 ou 9 zonas e dê uma ação para cada uma. O MacSenses avisa se a tampa mudou de ângulo desde a calibragem."),
-          ("Bordas do trackpad", "Deslize um dedo rente a uma borda para brilho, volume, luz do teclado, faixas da música, mesas (Spaces), zoom ou abas."),
-          ("Seus atalhos", "Cada gesto pode apertar um atalho de teclado, uma tecla de mídia ou abrir um app."),
+          ("Volume e brilho na borda do trackpad", "Deslize um dedo na borda esquerda para o brilho e na direita para o volume. Uma borda também pode controlar luz do teclado, faixas da música, mesas (Spaces), zoom ou abas."),
+          ("Seus atalhos", "Cada batida pode apertar um atalho de teclado ou uma tecla de mídia, ou abrir um app: tocar ou pausar, silenciar, capturar a tela, abrir o Mission Control."),
           ("Aprende suas batidas", "Uma calibragem rápida ensina como são as suas batidas, na mesa e no colo. Batidas leves demais ou confusas são ignoradas."),
           ("Veja os sensores", "A aba Sensores mostra cada sensor que o app lê e a leitura ao vivo.")],
     gallery=[("shot-edges", "Aba Bordas do trackpad: brilho na borda esquerda, volume na direita, faixas da música embaixo"),
              ("shot-sensors", "Aba Sensores: um MacBook visto de cima com o sensor de movimento, a dobradiça e o trackpad marcados, e as leituras ao vivo")],
+    compat_h="Em quais MacBooks funciona",
+    compat_cols=("Mac", "Batidas no corpo e na tela", "Bordas do trackpad"),
+    compat=[("MacBook Air com M2 ou mais novo", "Tem o sensor de movimento", "Compatível"),
+            ("MacBook Pro com M1 Pro, M1 Max, M2 ou mais novo", "Tem o sensor de movimento", "Compatível"),
+            ("MacBook Air M1 e MacBook Pro M1 de 13 polegadas (2020)", "Sem sensor de movimento", "Deve funcionar, não testado"),
+            ("Mac mini, iMac, Mac Studio, Mac Pro", "Sem sensor de movimento", "Não testado com Magic Trackpad"),
+            ("Qualquer Mac Intel", "Não funciona", "Não funciona")],
+    compat_note="Precisa do macOS 14 Sonoma ou superior. O MacSenses foi testado em um MacBook, com batidas na mesa; toques na tela e deslizes nas bordas ainda não foram medidos com o dedo de verdade. A Apple não divulga quais modelos têm o sensor de movimento, então esta lista segue",
+    compat_link="relatos públicos de desenvolvedores que leem esse sensor", compat_end=". Se o seu Mac não tiver, o app abre e avisa.",
     perm_h="Permissões, e por quê",
     perm=[("Acessibilidade (obrigatória)", "Para disparar o atalho que você escolheu e segurar o cursor parado enquanto você desliza na borda do trackpad."),
           ("Monitoramento de Entrada (opcional)", "Só para saber quando você digita ou clica, para não confundir com batida. O MacSenses nunca guarda qual tecla você apertou.")],
@@ -111,19 +137,26 @@ PT = dict(
     install=["Baixe o MacSenses.dmg e abra.", "Arraste o MacSenses para a pasta Aplicativos.", "Abra o MacSenses pela barra de menus, dê a permissão de Acessibilidade e calibre suas batidas."],
     install_note="O MacSenses é assinado com Developer ID e notarizado, então o macOS abre normalmente.",
     faq_h="Perguntas",
-    faq=[("Em quais Macs funciona?", "MacBooks com Apple Silicon (M1 ou mais novo) no macOS 14 Sonoma ou superior. Macs Intel e Macs de mesa não têm o sensor de movimento, então as batidas não funcionam neles."),
+    faq=[("Como disparar atalhos com batidinhas no MacBook?", "Instale o MacSenses, dê a permissão de Acessibilidade e faça a calibragem rápida. Depois escolha um atalho de teclado, tecla de mídia ou app para cada batida: tap, tap tap ou tap tap tap, à esquerda ou à direita do trackpad."),
+         ("Dá para mudar o volume e o brilho pela borda do trackpad?", "Sim. De fábrica, a borda esquerda controla o brilho e a direita controla o volume. Você pode trocar o que cada uma das quatro bordas faz ou desligar uma borda."),
+         ("Existe o Toque Atrás do iPhone no Mac?", "O macOS não vem com o Toque Atrás. O MacSenses faz algo parecido no MacBook: você bate no apoio das mãos, à esquerda ou à direita do trackpad, e ele dispara a ação que você escolheu."),
+         ("Em quais MacBooks funciona?", "As batidas precisam do sensor de movimento, que segundo relatos existe no MacBook Air com M2 ou mais novo e no MacBook Pro com M1 Pro, M1 Max, M2 ou mais novo. O MacBook Air M1 e o MacBook Pro M1 de 13 polegadas, segundo os relatos, não têm. O MacSenses precisa do macOS 14 Sonoma ou superior e não funciona em Mac Intel."),
          ("É grátis mesmo?", "Sim. Sem período de teste, sem assinatura, sem conta. O código está no GitHub com licença MIT."),
-         ("Ele envia alguma coisa para algum lugar?", "Não. Tudo é lido e fica no seu Mac, sem análise de uso. A única conexão é a procura de atualizações, que lê a lista de versões no GitHub."),
-         ("Por que não está na Mac App Store?", "O macOS não tem API pública para o sensor de movimento, o ângulo da tampa ou os dedos do trackpad, então o MacSenses lê esses dados por partes internas do macOS. Isso não é permitido na App Store, e uma atualização do macOS pode mudar essas partes. Se um sensor parar de responder, o app continua funcionando e mostra que está sem leitura."),
+         ("Digitar dispara os atalhos sem querer?", "O MacSenses pode ignorar batidas enquanto você digita ou clica. Para isso ele precisa da permissão opcional de Monitoramento de Entrada, que avisa quando uma tecla foi apertada, nunca qual."),
+         ("Ele roda atalhos do app Atalhos da Apple?", "Não diretamente. Uma batida pode apertar um atalho de teclado ou uma tecla de mídia, ou abrir um app."),
+         ("Ele envia alguma coisa para algum lugar?", "Não. Tudo é lido e fica no seu Mac, sem análise de uso. Ele não usa o microfone nem a câmera. A única conexão é a procura de atualizações, que lê a lista de versões no GitHub."),
          ("As batidas acertam sempre?", "As batidas na mesa foram testadas em um MacBook. Batidas no colo, toques na tela e deslizes nas bordas ainda não foram medidos com o dedo de verdade. Depois da calibragem, o app mostra a estimativa de acerto para as suas batidas."),
+         ("Por que não está na Mac App Store?", "O macOS não tem API pública para o sensor de movimento, o ângulo da tampa ou os dedos do trackpad, então o MacSenses lê esses dados por partes internas do macOS. Isso não é permitido na App Store, e uma atualização do macOS pode mudar essas partes. Se um sensor parar de responder, o app continua funcionando e mostra que está sem leitura."),
          ("Como funcionam as atualizações?", "O MacSenses procura atualizações sozinho, e você também pode escolher Procurar atualizações… no menu dele. As atualizações são as mesmas versões assinadas e notarizadas publicadas no GitHub."),
-         ("Como disparar atalhos com batidinhas no MacBook?", "Instale o MacSenses, dê a permissão de Acessibilidade e faça a calibragem rápida. Depois escolha um atalho, tecla de mídia ou app para cada batida: tap, tap tap ou tap tap tap, à esquerda ou à direita do trackpad."),
          ("Como eu removo?", "Encerre o MacSenses pelo ícone da barra de menus e mova o app de Aplicativos para o Lixo.")],
     open_h="Grátis e open source (MIT)",
     open_p="Leia o código, relate um problema ou sugira uma ideia no GitHub. Se o MacSenses for útil para você, uma estrela no GitHub ajuda mais gente a encontrar o app.",
     open_cta="Dar estrela no GitHub",
     made='Feito por <a href="' + DEV + '">Rafael Bittencourt</a>',
     links=[("Mais apps grátis", ALL_APPS), ("GitHub", REPO), ("Versões", REPO + "/releases"), ("Issues", REPO + "/issues"), ("Licença", REPO + "/blob/main/LICENSE")],
+    more_label="Mais apps grátis para Mac do mesmo autor:",
+    more=[("Legroom, limpeza do Mac", "legroom"), ("TabView, prévia das janelas no Dock", "tabview"),
+          ("Tectec, som de teclado mecânico", "tectec"), ("lilbuddy, bichinhos de pixel no notch", "lilbuddy")],
     skip="Pular para o conteúdo",
 )
 
@@ -167,24 +200,31 @@ def page(t):
     size = size_text(t["lang"])
     meta = t["meta"].format(v=e(VERSION), size=f' · <span data-size>{size}</span>' if size else ' <span data-size hidden></span>')
     app = {
-        "@type": "SoftwareApplication", "name": "MacSenses",
+        "@type": "SoftwareApplication", "@id": SITE + "#app", "name": "MacSenses", "alternateName": "Mac Senses",
         "softwareVersion": VERSION, "operatingSystem": "macOS 14 or later", "applicationCategory": "UtilitiesApplication",
         "processorRequirements": "Apple Silicon",
         "isAccessibleForFree": True, "license": "https://opensource.org/licenses/MIT",
         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
-        "description": t["desc"], "url": canonical, "downloadUrl": DOWNLOAD, "inLanguage": t["lang"],
-        "image": SITE + "assets/icon-512.png", "screenshot": SITE + "assets/shot-light.webp", "codeRepository": REPO,
+        "description": t["desc"], "url": canonical, "downloadUrl": DOWNLOAD,
+        "inLanguage": "pt-BR",  # the app's interface, not the page
+        "fileSize": f"{SIZE_MB:.1f} MB", "releaseNotes": REPO + "/releases",
+        "image": SITE + "assets/icon-512.png", "screenshot": SITE + "assets/shot-light.webp",
         "author": {"@type": "Person", "name": "Rafael Bittencourt", "alternateName": "rafabittt", "url": DEV},
         "featureList": [h for h, _ in t["what"]], "sameAs": [REPO],
     }
+    webpage = {"@type": "WebPage", "@id": canonical, "url": canonical, "name": t["title"], "description": t["desc"],
+               "inLanguage": t["lang"], "dateModified": LASTMOD, "mainEntity": {"@id": SITE + "#app"}}
     faq_ld = {"@type": "FAQPage", "inLanguage": t["lang"], "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in t["faq"]]}
-    ld = json.dumps({"@context": "https://schema.org", "@graph": [app, faq_ld]}, ensure_ascii=False)
+    ld = json.dumps({"@context": "https://schema.org", "@graph": [webpage, app, faq_ld]}, ensure_ascii=False)
     what = "\n".join(f'      <li><h3>{e(h)}</h3><p>{e(p)}</p></li>' for h, p in t["what"])
     gallery = "\n".join(f'      <figure><picture><source media="(prefers-color-scheme: dark)" srcset="{R}assets/{n}-dark.webp" width="1520" height="1474"><img src="{R}assets/{n}.webp" alt="{e(a)}" width="1520" height="1474" loading="lazy" decoding="async"></picture></figure>' for n, a in t["gallery"])
     perm = "\n".join(f'      <div class="perm"><h3>{e(h)}</h3><p>{e(p)}</p></div>' for h, p in t["perm"])
     install = "\n".join(f"      <li>{e(s)}</li>" for s in t["install"])
-    faq = "\n".join(f'      <details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in t["faq"])
+    faq = "\n".join(f'      <details><summary><h3>{e(q)}</h3></summary><p>{e(a)}</p></details>' for q, a in t["faq"])
+    compat = "\n".join(f'        <tr><th scope="row">{e(m)}</th><td>{e(a)}</td><td>{e(b)}</td></tr>' for m, a, b in t["compat"])
+    compat_cols = "".join(f'<th scope="col">{e(c)}</th>' for c in t["compat_cols"])
+    more = " · ".join(f'<a href="{ALL_APPS}{p}/">{e(n)}</a>' for n, p in t["more"])
     links = " · ".join(f'<a href="{u}">{e(n)}</a>' for n, u in t["links"])
     lang_note = f'\n    <p class="meta">{e(t["lang_note"])}</p>' if t["lang_note"] else ""
     return f"""<!doctype html>
@@ -229,7 +269,7 @@ def page(t):
 </header>
 <main id="main">
   <section class="hero">
-    <img class="icon" src="{R}assets/icon-512.png" alt="" width="112" height="112">
+    <img class="icon" src="{R}assets/icon-224.webp" alt="" width="112" height="112">
     <p class="eyebrow">{e(t['eyebrow'])}</p>
     <h1>{t['h1']}</h1>
     <p class="lead">{e(t['lead'])}</p>
@@ -252,6 +292,17 @@ def page(t):
     <div class="gallery">
 {gallery}
     </div>
+  </section>
+
+  <section id="compatibility">
+    <h2>{e(t['compat_h'])}</h2>
+    <table class="compat">
+      <thead><tr>{compat_cols}</tr></thead>
+      <tbody>
+{compat}
+      </tbody>
+    </table>
+    <p class="note">{e(t['compat_note'])} <a href="{SENSOR_SOURCE}">{e(t['compat_link'])}</a>{e(t['compat_end'])}</p>
   </section>
 
   <section id="permissions">
@@ -287,6 +338,7 @@ def page(t):
 <footer>
   <p>{t['made']} · MacSenses · by <a href="{DEV}">rafabittt</a></p>
   <p>{links}</p>
+  <p>{e(t['more_label'])} {more}</p>
 </footer>
 <script src="{R}assets/site.js?v={asset_v('site.js')}" defer></script>
 </body>
@@ -342,6 +394,11 @@ h3{font-size:17px;font-weight:600;margin:0 0 6px}
 .grid p,.perm p{margin:0;color:var(--muted)}
 .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;margin-top:40px}
 .gallery figure{margin:0}
+.compat{width:100%;border-collapse:collapse;font-size:16px}
+.compat th,.compat td{text-align:left;vertical-align:top;padding:14px 16px 14px 0;border-bottom:1px solid var(--line)}
+.compat thead th{color:var(--muted);font-size:14px;font-weight:500}
+.compat tbody th{font-weight:600;width:44%}
+.compat td{color:var(--muted)}
 .perms{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
 .note{color:var(--muted);font-size:15px;margin:16px 0 0}
 .steps{list-style:none;padding:0;margin:0 0 8px;counter-reset:s;display:grid;gap:12px;max-width:640px}
@@ -351,6 +408,7 @@ h3{font-size:17px;font-weight:600;margin:0 0 6px}
 .faq{max-width:820px}
 .faq details{border-bottom:1px solid var(--line)}
 .faq summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 2px;min-height:44px}
+.faq summary h3{font:inherit;margin:0}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary::after{content:"+";flex:none;font-size:22px;font-weight:400;line-height:1;color:var(--muted);transition:transform .2s}
 .faq details[open] summary::after{transform:rotate(45deg)}
@@ -370,6 +428,7 @@ footer a{display:inline-block;padding:4px 0;color:inherit}
   .icon{width:88px;height:88px}
   .eyebrow{border-radius:14px;font-size:13px}
   .trace{margin-top:22px}
+  .compat{font-size:14px}.compat th,.compat td{padding:12px 10px 12px 0;hyphens:auto}.compat thead th{font-size:13px}.compat tbody th{width:40%}
   .ctas .btn{flex:1 1 100%}
   #install .ctas .btn{flex:0 1 auto}
   .shot img,.gallery img{border-radius:16px}

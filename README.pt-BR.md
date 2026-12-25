@@ -15,16 +15,17 @@ App gratuito e de código aberto para a barra de menus dos MacBooks com Apple Si
 
 O MacSenses lê o sensor de movimento, o sensor de ângulo da tampa e o trackpad que já existem no seu MacBook e transforma gestos pequenos em atalhos:
 
-- **Batidas no corpo.** Uma batidinha à esquerda ou à direita do trackpad: tap, tap tap ou tap tap tap. São 6 atalhos.
+- **Batidas no corpo.** Uma batidinha no apoio das mãos, à esquerda ou à direita do trackpad: tap, tap tap ou tap tap tap. São 6 atalhos.
 - **Toques na tela.** Divida a tela em 4, 6 ou 9 zonas e dê uma ação para cada uma.
-- **Bordas do trackpad.** Deslize um dedo rente a uma borda para mudar brilho, volume, luz do teclado, faixas da música, mesas (Spaces), zoom ou abas.
+- **Bordas do trackpad.** Deslize um dedo na borda esquerda para o brilho e na direita para o volume. Uma borda também pode controlar luz do teclado, faixas da música, mesas (Spaces), zoom ou abas.
 - **Aba Sensores.** Mostra cada sensor que o app lê e a leitura ao vivo.
 
 Cada ação pode ser um atalho de teclado, uma tecla de mídia ou abrir um app. Você ensina suas batidas uma vez (calibragem), por exemplo na mesa e no colo.
 
 ## Requisitos
 
-- MacBook com Apple Silicon (M1 ou mais novo). Macs Intel e Macs de mesa não têm o sensor de movimento.
+- Mac com Apple Silicon. Macs Intel não são compatíveis.
+- Para as batidas, um MacBook com o sensor de movimento. [Relatos públicos](https://github.com/olvvier/apple-silicon-accelerometer) de desenvolvedores que leem o mesmo sensor apontam o MacBook Air com M2 ou mais novo e o MacBook Pro com M1 Pro, M1 Max, M2 ou mais novo. O MacBook Air M1 e o MacBook Pro M1 de 13 polegadas (2020), segundo os relatos, não têm, e os Macs de mesa também não. Sem o sensor, o app abre e avisa.
 - macOS 14 Sonoma ou mais novo.
 
 ## Instalar
