@@ -7,7 +7,7 @@ A free, open-source menu bar app for Apple Silicon MacBooks.</p>
 
 <p align="center">
   <a href="https://github.com/rafabittt/macsenses/releases/latest/download/MacSenses.dmg"><b>Download MacSenses.dmg</b></a> ·
-  <a href="https://rafabittt.github.io/macsenses/">Website</a> ·
+  <a href="https://rafabitt.com.br/macsenses/">Website</a> ·
   <a href="README.pt-BR.md">Português</a>
 </p>
 
@@ -81,7 +81,7 @@ swift build
 
 ## More free apps
 
-Other free, open-source Mac apps by the same author: [rafabittt.github.io](https://rafabittt.github.io/).
+Other free, open-source Mac apps by the same author: [rafabitt.com.br](https://rafabitt.com.br/).
 
 ## License
 
