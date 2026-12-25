@@ -7,7 +7,7 @@ App gratuito e de código aberto para a barra de menus dos MacBooks com Apple Si
 
 <p align="center">
   <a href="https://github.com/rafabittt/macsenses/releases/latest/download/MacSenses.dmg"><b>Baixar MacSenses.dmg</b></a> ·
-  <a href="https://rafabittt.github.io/macsenses/pt/">Site</a> ·
+  <a href="https://rafabitt.com.br/macsenses/pt/">Site</a> ·
   <a href="README.md">English</a>
 </p>
 
@@ -69,7 +69,7 @@ swift test          # testes do núcleo
 
 ## Mais apps grátis
 
-Outros apps de Mac grátis e open source do mesmo autor: [rafabittt.github.io](https://rafabittt.github.io/).
+Outros apps de Mac grátis e open source do mesmo autor: [rafabitt.com.br](https://rafabitt.com.br/).
 
 ## Licença
 

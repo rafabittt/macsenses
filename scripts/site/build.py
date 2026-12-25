@@ -16,19 +16,19 @@ import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, "docs")
-SITE = "https://rafabittt.github.io/macsenses/"
+SITE = "https://rafabitt.com.br/macsenses/"
 REPO = "https://github.com/rafabittt/macsenses"
 DEV = "https://github.com/rafabittt"
 DOWNLOAD = REPO + "/releases/latest/download/MacSenses.dmg"
-ALL_APPS = "https://rafabittt.github.io/"
-LASTMOD = "2026-12-23"  # update when the page text changes
+ALL_APPS = "https://rafabitt.com.br/"
+LASTMOD = "2026-12-25"  # update when the page text changes
 ALTS = (f'<xhtml:link rel="alternate" hreflang="en" href="{SITE}"/>'
         f'<xhtml:link rel="alternate" hreflang="pt-BR" href="{SITE}pt/"/>'
         f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE}"/>')
 
 VERSION = re.search(r'^VERSION=(\S+)', open(os.path.join(ROOT, "version.env")).read(), re.M).group(1)
 _dmg = os.path.join(ROOT, "dist", VERSION, "MacSenses.dmg")
-SIZE_MB = os.path.getsize(_dmg) / 1e6 if os.path.exists(_dmg) else 2.2  # fallback: MacSenses.dmg of the latest release
+SIZE_MB = os.path.getsize(_dmg) / 1e6 if os.path.exists(_dmg) else 3.3  # fallback: MacSenses.dmg of the latest release
 
 
 def size_text(lang):
