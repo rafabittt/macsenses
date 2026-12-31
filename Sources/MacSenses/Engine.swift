@@ -19,6 +19,7 @@ final class Engine {
     /// Fim do último deslize na borda: o toque háptico do trackpad também balança o Mac,
     /// então batidas logo depois são ignoradas.
     private var edgeQuietUntil = -10.0
+    private var retry = SensorRetry()
     private var tickTimer: Timer?
     /// O Mac (ou a tela) dormiu: sensor desligado até acordar.
     private var suspended = false
@@ -88,28 +89,23 @@ final class Engine {
     private func suspend(_ on: Bool) {
         guard suspended != on else { return }
         suspended = on
+        applyRunning()
         if on {
-            if sensor.isRunning { sensor.stop() }
             grouper.reset()
             trackpad.stop(); hold.stop()
         } else {
-            applyRunning()
             applyTrackpad()
         }
     }
 
     /// A cada segundo: confere se o sensor ainda manda dados e atualiza o que a janela mostra.
     private func tick() {
-        if sensor.isRunning {
-            let silent = MotionSensor.now() - sensor.lastSampleTime
-            state.sensorStalled = silent > 3
-            if silent > 3 {
-                sensor.stop()
-                detector.reset()
-                if !sensor.start() { state.sensorAvailable = false }
-            }
-        } else {
-            state.sensorStalled = false
+        if sensor.isRunning && MotionSensor.now() - sensor.lastSampleTime > 3 {
+            sensor.stop()
+            grouper.reset()
+        }
+        if !sensor.isRunning && shouldRun {
+            applyRunning()
         }
         if state.windowVisible {
             state.lidAngle = lid.read()
@@ -188,17 +184,21 @@ final class Engine {
 
     // MARK: Ligar / desligar
 
+    private var shouldRun: Bool {
+        (state.enabled || state.calibration != nil) && state.sensorAvailable && !suspended
+    }
+
     private func applyRunning() {
-        let shouldRun = (state.enabled || state.calibration != nil) && state.sensorAvailable && !suspended
-        if shouldRun {
-            if !sensor.isRunning {
-                detector.reset()
-                if !sensor.start() { state.sensorAvailable = false }
-            }
-        } else if sensor.isRunning {
+        if !shouldRun && sensor.isRunning {
             sensor.stop()
             grouper.reset()
         }
+        guard !sensor.isRunning else { return }
+        let started = retry.update(requested: shouldRun, now: MotionSensor.now()) {
+            detector.reset()
+            return sensor.start()
+        }
+        state.sensorStalled = shouldRun && !started
     }
 
     func setEnabled(_ on: Bool) {

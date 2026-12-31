@@ -43,7 +43,7 @@ public final class MotionSensor {
 
     // MARK: Disponibilidade
 
-    /// Este Mac tem o acelerômetro? (MacBooks com Apple Silicon sim; desktops e Intel não.)
+    /// O sistema expõe um acelerômetro neste Mac?
     public static var isAvailable: Bool {
         var found = false
         forEachDriver { name, _ in if name == "accel" { found = true } }

@@ -110,7 +110,7 @@ struct NoticeArea: View {
 
     var body: some View {
         if !state.sensorAvailable {
-            NoticeBar(text: "Este Mac não tem o sensor de movimento que as batidas usam (só MacBooks com chip Apple). As bordas do trackpad funcionam mesmo assim.",
+            NoticeBar(text: "Sensor de movimento não detectado. As batidas não funcionam no MacBook Air M1 e no MacBook Pro de 13″ M1 de 2020. As bordas do trackpad continuam funcionando.",
                       button: nil, action: {})
                 .padding(.top, 14)
         } else if !state.accessibilityOK {
